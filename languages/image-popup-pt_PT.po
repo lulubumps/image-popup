@@ -1,7 +1,7 @@
 # Image Popup — Lulubumps
 msgid ""
 msgstr ""
-"Project-Id-Version: Image Popup 1.2.0\n"
+"Project-Id-Version: Image Popup 1.2.1\n"
 "Language: pt_PT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"

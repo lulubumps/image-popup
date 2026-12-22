@@ -46,3 +46,9 @@ Repositorio público sin configuraciones locales. No publicar wp-config.php, bac
 - IP-08: selección de la página de entradas estática no coincidía con is_page(). Se añadió soporte explícito y se excluye un índice protegido o no publicado.
 - Se agregaron diez casos de autorización/nonce y siete casos de contexto frontend y lotes mediante stubs WordPress. No reemplazan roles y nonces reales.
 - Pruebas de rutas directas/REST y ausencia de assets en 404 y página no seleccionada confirmadas en 1.1 con sesión administrativa. Consulta [la matriz de pruebas](docs/TESTING.md) para evidencias y limitaciones.
+
+## Revisión 1.2.1
+
+- Pruebas manuales de tres idiomas y dos tamaños de pantalla en iglesia.local (WordPress 7.1.5), con cierre automático/manual; configuración original restaurada.
+- Pruebas nuevas de roles y nonces usando WordPress real en CI, con inicio de sesión HTTP y rutas de administración. Las credenciales estáticas del servicio MySQL son exclusivamente fixtures aislados en el runner; las contraseñas de usuarios de prueba se generan aleatoriamente y el archivo temporal no se publica.
+- readme.txt conforme al formato de WordPress.org. No se ha enviado el plugin al directorio ni ejecutado una auditoría integral independiente de Cloudflare.

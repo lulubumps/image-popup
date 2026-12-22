@@ -1,6 +1,6 @@
 # Image Popup para WordPress
 
-![Version](https://img.shields.io/badge/version-1.2.0-blue)
+![Version](https://img.shields.io/badge/version-1.2.1-blue)
 ![WordPress](https://img.shields.io/badge/WordPress-6.2%2B-21759b)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)
 ![License](https://img.shields.io/badge/license-GPL--2.0%2B-green)

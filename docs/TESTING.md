@@ -56,3 +56,20 @@ Los 6 tests JavaScript locales se ejecutaron y pasaron. El intérprete PHP no es
 | Admin móvil | No confirmado: la medición del editor conservó el viewport PC |
 
 Las pruebas de rutas se ejecutaron con sesión de administrador. No se probaron con usuarios reales de otros roles ni en sesión anónima, ni se hizo una prueba de penetración externa. Se conserva el aviso QA como borrador. Los casos de nonce, permisos y contexto de la versión 1.2 se ejecutan mediante dobles en CI, no como peticiones reales a WordPress. Aún debe instalarse y verificar en WordPress la versión 1.2, incluyendo los idiomas y todos los casos de integración pendientes.
+
+## Evidencia WordPress iglesia.local — versión 1.2.0
+
+WordPress 7.1.5 (verificado en la pantalla Acerca de). 22 de diciembre de 2026.
+El idioma del sitio se cambió temporalmente de es_ES a en_US y pt_BR; se restauró es_ES y el aviso temporal 43 volvió a borrador. El aviso Recursos no se editó.
+
+| Idioma | Editor PC 1407×919 | Editor móvil 390×844 | Popup PC | Popup móvil |
+| --- | --- | --- | --- | --- |
+| Español (es_ES) | Traducido | Traducido, sin desbordamiento, filtro Inicio | Abre; botón Cerrar aviso funciona | Imagen contenida y cierre automático a 8 s |
+| English (en_US) | Traducido | Traducido, sin desbordamiento | Abre y cierra automáticamente | Imagen contenida y botón Close notice funciona |
+| Português do Brasil (pt_BR) | Traducido | Traducido, sin desbordamiento | Abre y botón Fechar aviso funciona | Imagen contenida y cierre automático |
+
+El portugués de Portugal dispone de catálogo independiente validado por el compilador gettext; no se cambió la configuración del sitio a pt_PT. No se probaron lectores de pantalla o dispositivos físicos. El backend restaurado mostró el estado Borrador del aviso QA.
+
+## Integración de seguridad de roles en CI (1.2.1)
+
+Se añaden dos instalaciones desechables de WordPress (6.2.16 y 7.1.5) con MySQL. Los tests usan roles nativos de WordPress: administrador, editor, autor, colaborador, suscriptor, visitante anónimo. Se comprueban capacidades sobre el CPT, guardado por hooks reales, nonces válidos e inválidos, aislamiento REST y rutas wp-admin mediante inicio de sesión HTTP real con usuarios temporales. No se reutilizan ni modifican cuentas de iglesia.local. El estado de ejecución se consulta en [GitHub Actions](https://github.com/lulubumps/image-popup/actions).

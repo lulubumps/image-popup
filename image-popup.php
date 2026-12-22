@@ -3,7 +3,7 @@
  * Plugin Name: Image Popup
  * Plugin URI: https://github.com/lulubumps/image-popup
  * Description: Display image-only notices on selected pages, with automatic or manual dismissal.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Lulubumps
  * Author URI: https://github.com/lulubumps
  * Requires at least: 6.2
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * Bootstrap: plugin identity, paths and hook registration only.
  * Keep business logic in includes/ and markup in templates/.
  */
-define( 'LBP_IMAGE_POPUP_VERSION', '1.2.0' );
+define( 'LBP_IMAGE_POPUP_VERSION', '1.2.1' );
 define( 'LBP_IMAGE_POPUP_FILE', __FILE__ );
 define( 'LBP_IMAGE_POPUP_DIR', plugin_dir_path( __FILE__ ) );
 

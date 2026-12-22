@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 — 2026-12-22
+- Añade readme.txt conforme al formato del directorio oficial de WordPress.
+- Comprueba en WordPress 7.1.5 la interfaz española, inglesa y portuguesa brasileña y el popup en escritorio y móvil.
+- Añade integración en WordPress aislado: roles reales, nonces, REST y rutas de administración mediante HTTP.
+- Sin cambios en el esquema de los avisos.
+
 ## 1.2.0 — 2026-12-22
 - Internacionalización nativa y 26 textos traducibles: inglés, español, portugués de Brasil y Portugal.
 - Incluye POT, PO y MO, con generación y comprobación reproducible.

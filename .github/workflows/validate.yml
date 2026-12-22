@@ -31,3 +31,34 @@ jobs:
           node --check assets/admin.js
           node --check assets/popup.js
           node --test tests/popup.test.js
+  wordpress-integration:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        wordpress: ['6.2.16', '7.1.5']
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: lbp-ci-root-fixture-only
+          MYSQL_DATABASE: lbp_ci
+          MYSQL_USER: lbp_ci
+          MYSQL_PASSWORD: lbp-ci-fixture-only
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify real WordPress role permissions and nonces
+        env:
+          WP_VERSION: ${{ matrix.wordpress }}
+          WP_DB_PORT: ${{ job.services.mysql.ports[3306] }}
+        run: bash tests/integration/setup.sh
