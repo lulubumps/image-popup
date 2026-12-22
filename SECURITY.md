@@ -12,10 +12,10 @@ Amenazas: visitante anónimo, usuario autenticado sin permisos administrativos, 
 
 | ID | Riesgo identificado en 1.0 | Cambio en 1.1 | Evidencia |
 | --- | --- | --- | --- |
-| IP-01 | IDs negativos o coerción permisiva mediante absint | Valida enteros positivos y referencias | Corrección por inspección; test PHP preparado |
+| IP-01 | IDs negativos o coerción permisiva mediante absint | Valida enteros positivos y referencias | Corrección por inspección; test PHP en CI |
 | IP-02 | Nonce compartido entre avisos | Nonce específico del ID y edit_post | Corrección por inspección; integración pendiente |
-| IP-03 | Imagen de contenido privado o protegido seleccionable | Comprueba padre, estado y tipo visible; excepción explícita para adjuntos propios de campaña | Corrección por inspección; test PHP preparado |
-| IP-04 | Alcance/metadata persistida no normalizada | Validación nuevamente al leer, scope falla cerrado | Corrección por inspección; test PHP preparado |
+| IP-03 | Imagen de contenido privado o protegido seleccionable | Comprueba padre, estado y tipo visible; excepción explícita para adjuntos propios de campaña | Corrección por inspección; test PHP en CI |
+| IP-04 | Alcance/metadata persistida no normalizada | Validación nuevamente al leer, scope falla cerrado | Corrección por inspección; test PHP en CI |
 | IP-05 | CPT interno disponible para exportaciones y posibles menús | can_export, show_in_nav_menus, show_in_admin_bar desactivados | Configuración revisada |
 | IP-06 | Consulta sin límite de todos los avisos | Lotes de 50 con offset explícito | Revisión estática; prueba de integración pendiente |
 
@@ -31,11 +31,11 @@ Amenazas: visitante anónimo, usuario autenticado sin permisos administrativos, 
 ## Estado de verificación
 
 - Confirmado mediante código: controles anteriores y correcciones.
-- Ejecutado: sintaxis JavaScript y seis pruebas unitarias del dialog.
-- Pendiente: lint/ejecución PHP (configurado en CI), verificación independiente de autorización y CSRF, integración en WordPress, caché, compatibilidad entre versiones y navegadores.
+- Ejecutado: sintaxis JavaScript y seis pruebas unitarias del dialog localmente; [GitHub Actions run #1](https://github.com/lulubumps/image-popup/actions/runs/51114886852) completó con éxito el lint PHP, los 11 casos unitarios de PHP y los checks JavaScript.
+- Pendiente: verificación independiente de autorización y CSRF, integración en WordPress, caché, compatibilidad entre versiones y navegadores.
 - Limitación: las URLs de archivos multimedia que WordPress almacena pueden seguir siendo públicas incluso si su contenido padre es privado. Este plugin no es un sistema de almacenamiento protegido y no debe usarse para publicar imágenes confidenciales.
 - Mantener WordPress, PHP, temas y otros plugins actualizados. No se garantiza ausencia de vulnerabilidades.
 
 ## Despliegue
 
-Repositorio público sin configuraciones locales. No publicar wp-config.php, backups, logs, bases de datos, credenciales ni archivos multimedia privados. El workflow usa permisos de solo lectura, sin secretos ni despliegue automático.
+Repositorio público sin configuraciones locales. No publicar wp-config.php, backups, logs, bases de datos, credenciales ni archivos multimedia privados. El workflow usa permisos de solo lectura y checkout anclado al SHA de una versión oficial (v7.0.1), sin secretos ni despliegue automático. La ejecución inicial advirtió sobre una versión antigua de Node utilizada por checkout y se actualizó la acción.

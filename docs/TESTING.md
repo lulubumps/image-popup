@@ -34,4 +34,4 @@ Ejecutar sobre un entorno de pruebas y devolver los avisos de prueba a borrador.
 
 ## Estado de la revisión
 
-Los tests JavaScript locales se ejecutaron y pasaron. El intérprete PHP no está instalado en el entorno local de desarrollo; el lint y el harness PHP se configuraron en CI y deben confirmarse allí. Las pruebas end-to-end de la versión 1.1 requieren instalar el ZIP y usar una instancia WordPress.
+Los 6 tests JavaScript locales se ejecutaron y pasaron. El intérprete PHP no está instalado en el entorno local de desarrollo; el lint PHP, el harness de 11 casos y los checks JavaScript fueron ejecutados en [GitHub Actions (run #1)](https://github.com/lulubumps/image-popup/actions/runs/51114886852) con estado Success. La ejecución reportó una advertencia de deprecación de Node 20 en checkout, por lo que la acción se actualizó a v7.0.1 anclada por SHA. Las pruebas end-to-end de la versión 1.1 requieren instalar el ZIP y usar una instancia WordPress.
