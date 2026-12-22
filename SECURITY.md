@@ -52,3 +52,5 @@ Repositorio público sin configuraciones locales. No publicar wp-config.php, bac
 - Pruebas manuales de tres idiomas y dos tamaños de pantalla en iglesia.local (WordPress 7.1.5), con cierre automático/manual; configuración original restaurada.
 - Pruebas nuevas de roles y nonces usando WordPress real en CI, con inicio de sesión HTTP y rutas de administración. Las credenciales estáticas del servicio MySQL son exclusivamente fixtures aislados en el runner; las contraseñas de usuarios de prueba se generan aleatoriamente y el archivo temporal no se publica.
 - readme.txt conforme al formato de WordPress.org. No se ha enviado el plugin al directorio ni ejecutado una auditoría integral independiente de Cloudflare.
+
+- Resultado confirmado en [GitHub Actions #4](https://github.com/lulubumps/image-popup/actions/runs/51133245518): validación y ambas instalaciones de WordPress completaron con éxito. Se corrigió además la definición duplicada de ABSPATH del fixture CI; no afectaba el runtime del plugin.

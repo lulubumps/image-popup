@@ -73,3 +73,5 @@ El portugués de Portugal dispone de catálogo independiente validado por el com
 ## Integración de seguridad de roles en CI (1.2.1)
 
 Se añaden dos instalaciones desechables de WordPress (6.2.16 y 7.1.5) con MySQL. Los tests usan roles nativos de WordPress: administrador, editor, autor, colaborador, suscriptor, visitante anónimo. Se comprueban capacidades sobre el CPT, guardado por hooks reales, nonces válidos e inválidos, aislamiento REST y rutas wp-admin mediante inicio de sesión HTTP real con usuarios temporales. No se reutilizan ni modifican cuentas de iglesia.local. El estado de ejecución se consulta en [GitHub Actions](https://github.com/lulubumps/image-popup/actions).
+
+Resultado: [ejecución #4 de GitHub Actions](https://github.com/lulubumps/image-popup/actions/runs/51133245518) completada con éxito en los tres trabajos (validación, WordPress 6.2.16 y 7.1.5). Los permisos de administración de avisos se limitan a manage_options; un nonce válido no autoriza a los demás roles. Se observó una advertencia por doble definición de ABSPATH en el wp-config.php de prueba, corregida en el script de entorno aislado.

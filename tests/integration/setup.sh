@@ -28,7 +28,7 @@ define('WP_DEBUG_DISPLAY',false);
 define('DISABLE_WP_CRON',true);
 define('WP_HTTP_BLOCK_EXTERNAL',true);
 \$table_prefix='wp_';
-define('ABSPATH',__DIR__.'/');
+if (!defined('ABSPATH')) { define('ABSPATH',__DIR__.'/'); }
 require_once ABSPATH.'wp-settings.php';
 PHP
 php -m | grep -qi '^mysqli$'
