@@ -1,17 +1,41 @@
-# Security review — v1.0.0
-Reference: https://github.com/cloudflare/security-audit-skill
+# Seguridad / Security
 
-## Scope and threat model
-Anonymous frontend visitors; authenticated non-admins; trusted WordPress administrators; media attachments; post metadata; page targeting; asset rendering. No custom HTTP endpoints, raw SQL, external requests, embedded credentials, package dependencies or update mechanism. WordPress itself remains a dependency.
+## Reportar vulnerabilidades
 
-## Controls reviewed in source
-- Admin capabilities explicitly restrict campaign CRUD to manage_options.
-- Writes require a valid action nonce, capability check and non-autosave/non-revision context.
-- Attachment type, status and MIME allowlist; actual upload validation is delegated to WordPress.
-- Page IDs verified against published pages; scope and mode allowlisted; duration bounded.
-- Contextual escaping, native attachment markup and DOM creation instead of dynamic HTML.
-- Public CPT routes and REST exposure disabled; scripts only enqueued for eligible views.
-- No visitor tracking or stored identifiers.
+Usa [GitHub Security Advisories](https://github.com/lulubumps/image-popup/security/advisories) si está disponible la opción privada de reporte. Si no, solicita un canal privado al mantenedor sin publicar exploits, credenciales o datos personales en Issues.
 
-## Remaining verification
-Runtime privilege/CSRF tests, malformed submissions, actual theme integration, page-cache invalidation, supported PHP/WordPress versions and cross-browser/mobile testing must be validated before production. Static review is not an independent audit or penetration test.
+## Alcance y metodología
+
+Revisión manual basada en el enfoque de [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill): inventario de superficies de ataque, fronteras de confianza, revisión del flujo de datos, mitigaciones, pruebas reproducibles y registro de limitaciones. No se afirma haber ejecutado el flujo completo de auditoría independiente de Cloudflare.
+
+Amenazas: visitante anónimo, usuario autenticado sin permisos administrativos, solicitud CSRF, configuración manipulada, adjuntos inválidos y exposición accidental de contenido. Un administrador con manage_options es un actor de confianza capaz de publicar imágenes. WordPress, PHP, el tema y otros plugins quedan fuera de este alcance.
+
+| ID | Riesgo identificado en 1.0 | Cambio en 1.1 | Evidencia |
+| --- | --- | --- | --- |
+| IP-01 | IDs negativos o coerción permisiva mediante absint | Valida enteros positivos y referencias | Corrección por inspección; test PHP preparado |
+| IP-02 | Nonce compartido entre avisos | Nonce específico del ID y edit_post | Corrección por inspección; integración pendiente |
+| IP-03 | Imagen de contenido privado o protegido seleccionable | Comprueba padre, estado y tipo visible; excepción explícita para adjuntos propios de campaña | Corrección por inspección; test PHP preparado |
+| IP-04 | Alcance/metadata persistida no normalizada | Validación nuevamente al leer, scope falla cerrado | Corrección por inspección; test PHP preparado |
+| IP-05 | CPT interno disponible para exportaciones y posibles menús | can_export, show_in_nav_menus, show_in_admin_bar desactivados | Configuración revisada |
+| IP-06 | Consulta sin límite de todos los avisos | Lotes de 50 con offset explícito | Revisión estática; prueba de integración pendiente |
+
+## Controles
+
+- CRUD requiere manage_options y guardado requiere capacidad edit_post e intención mediante nonce.
+- No hay endpoints propios, consultas SQL manuales, paquetes runtime externos, secretos ni actualización remota automática.
+- Carga de archivos delegada a WordPress; allowlist de MIME raster; archivos SVG rechazados.
+- Salida escapada con funciones WordPress y DOM seguro sin innerHTML.
+- No hay REST ni rutas públicas para el CPT. Las páginas privadas y con contraseña están excluidas.
+- Los assets se sirven desde el propio plugin. Las insignias externas del README son documentación y no parte del runtime.
+
+## Estado de verificación
+
+- Confirmado mediante código: controles anteriores y correcciones.
+- Ejecutado: sintaxis JavaScript y seis pruebas unitarias del dialog.
+- Pendiente: lint/ejecución PHP (configurado en CI), verificación independiente de autorización y CSRF, integración en WordPress, caché, compatibilidad entre versiones y navegadores.
+- Limitación: las URLs de archivos multimedia que WordPress almacena pueden seguir siendo públicas incluso si su contenido padre es privado. Este plugin no es un sistema de almacenamiento protegido y no debe usarse para publicar imágenes confidenciales.
+- Mantener WordPress, PHP, temas y otros plugins actualizados. No se garantiza ausencia de vulnerabilidades.
+
+## Despliegue
+
+Repositorio público sin configuraciones locales. No publicar wp-config.php, backups, logs, bases de datos, credenciales ni archivos multimedia privados. El workflow usa permisos de solo lectura, sin secretos ni despliegue automático.

@@ -1,0 +1,26 @@
+name: Validate Image Popup
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: PHP version and syntax
+        run: |
+          php --version
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+      - name: PHP model tests
+        run: php tests/config-test.php
+      - name: JavaScript checks
+        run: |
+          node --version
+          node --check assets/admin.js
+          node --check assets/popup.js
+          node --test tests/popup.test.js

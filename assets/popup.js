@@ -1,3 +1,4 @@
+/** Public dialog: wait for the image, open once, and restore focus on close. No tracking or persistence. */
 (function () {
     'use strict';
     const dialog = document.getElementById('lbp-popup');
@@ -8,6 +9,7 @@
     let timer;
     let waiting = true;
     let previousFocus;
+    // Start the timer only after a usable image has loaded.
     function open() {
         if (!waiting) return;
         waiting = false;
@@ -21,6 +23,7 @@
     }
     close.addEventListener('click', function () { if (dialog.open) dialog.close(); });
     dialog.addEventListener('click', function (event) { if (event.target === dialog && dialog.open) dialog.close(); });
+    // Native Escape also emits close, so cleanup is shared.
     dialog.addEventListener('close', function () {
         window.clearTimeout(timer);
         if (previousFocus && previousFocus.isConnected && typeof previousFocus.focus === 'function') previousFocus.focus();

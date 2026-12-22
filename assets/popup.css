@@ -1,3 +1,4 @@
+/* Public dialog sizing, backdrop, close affordance and keyboard focus. */
 #lbp-popup:not([open]){display:none!important}
 #lbp-popup{border:0;background:transparent;padding:24px;margin:auto;max-width:calc(100% - 16px);max-height:calc(100% - 16px);overflow:visible;box-sizing:border-box;color:#fff}
 #lbp-popup::backdrop{background:rgba(0,0,0,.72)}
