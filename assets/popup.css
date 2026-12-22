@@ -1,0 +1,7 @@
+#lbp-popup:not([open]){display:none!important}
+#lbp-popup{border:0;background:transparent;padding:24px;margin:auto;max-width:calc(100% - 16px);max-height:calc(100% - 16px);overflow:visible;box-sizing:border-box;color:#fff}
+#lbp-popup::backdrop{background:rgba(0,0,0,.72)}
+#lbp-popup .lbp-popup-content{position:relative;display:block;border-radius:10px;box-shadow:0 16px 72px rgba(0,0,0,.36);line-height:0}
+#lbp-popup .lbp-popup-image{display:block;width:auto;height:auto;max-width:min(800px,calc(100vw - 64px));max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);object-fit:contain;border-radius:10px;margin:0}
+#lbp-popup .lbp-close{position:absolute;right:-18px;top:-18px;z-index:2;display:grid;place-items:center;min-width:44px;min-height:44px;border:2px solid #fff;border-radius:50%;background:#202020;color:#fff;padding:0;line-height:1;font-size:30px;cursor:pointer;box-shadow:0 2px 12px #0005}
+#lbp-popup .lbp-close:focus-visible{outline:3px solid #64b5ff;outline-offset:3px}
