@@ -5,6 +5,19 @@ defined( 'ABSPATH' ) || exit;
 <dialog id="lbp-popup" aria-label="<?php esc_attr_e( 'Image notice', 'image-popup' ); ?>" data-duration="<?php echo esc_attr( 'manual' === $c['mode'] ? 0 : max( 1, min( 300, (int) $c['seconds'] ) ) ); ?>">
             <div class="lbp-popup-content">
                 <button type="button" class="lbp-close" aria-label="<?php esc_attr_e( 'Close notice', 'image-popup' ); ?>" autofocus><span aria-hidden="true">&times;</span></button>
-                <?php echo wp_kses_post( $img ); ?>
+                <?php echo wp_kses( $img, array(
+                    'img' => array(
+                        'src' => true,
+                        'srcset' => true,
+                        'sizes' => true,
+                        'alt' => true,
+                        'class' => true,
+                        'width' => true,
+                        'height' => true,
+                        'loading' => true,
+                        'decoding' => true,
+                        'fetchpriority' => true,
+                    ),
+                ) ); ?>
             </div>
         </dialog>
