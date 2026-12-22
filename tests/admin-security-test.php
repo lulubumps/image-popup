@@ -11,7 +11,7 @@ function current_user_can( $cap, ...$args ) { return 'manage_options' === $cap ?
 function wp_is_post_revision( $id ) { return $GLOBALS['revision']; }
 function wp_is_post_autosave( $id ) { return $GLOBALS['autosave']; }
 function wp_verify_nonce( $value, $action ) { return $value === 'nonce:' . $action; }
-function sanitize_text_field( $value ) { return $value; }
+function sanitize_text_field( $value ) { return is_string( $value ) ? trim( strip_tags( $value ) ) : ''; }
 function wp_unslash( $value ) { return $value; }
 function get_post_type( $id ) { return 2 === $id ? 'page' : ( 1 === $id ? 'attachment' : false ); }
 function get_post_status( $id ) { return 2 === $id ? 'publish' : 'inherit'; }
@@ -45,3 +45,7 @@ check( count($writes) === 1 && $writes[0][0] === 43 && $writes[0][1] === LBP_Con
 $_POST['lbp_image'] = array('1'); $_POST['lbp_scope'] = 'bad'; $_POST['lbp_seconds'] = '1000';
 LBP_Admin::save( 43, $post );
 check( $writes[1][2]['image'] === 0 && $writes[1][2]['scope'] === 'selected' && $writes[1][2]['seconds'] === 300, 'Malformed input normalized safely' );
+
+$_POST = $submission; $_POST['lbp_pages'] = array( array('2'), '2', '<script>3</script>' ); $_POST['lbp_scope'] = '<script>alert(1)</script>';
+LBP_Admin::save( 43, $post );
+check( $writes[2][2]['pages'] === array(2) && $writes[2][2]['scope'] === 'selected', 'Nested page values and unexpected scope safely rejected' );

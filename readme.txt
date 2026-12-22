@@ -1,9 +1,10 @@
 === Image Popup ===
+Contributors: lulubumps
 Tags: popup, image, announcements, lightbox, notices
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +24,8 @@ Image Popup by Lulubumps lets you show an image notice without a visual builder 
 * No plugin cookies, tracking, external runtime requests, subscriptions or paid features.
 
 The plugin is designed for public imagery. It is not a private media storage solution; WordPress media URLs can be publicly accessible. Images should not contain confidential information.
+
+Source code, build instructions and issue tracking: https://github.com/lulubumps/image-popup
 
 == Installation ==
 
@@ -78,6 +81,11 @@ No. The plugin uses WordPress local functionality, does not add visitor tracking
 
 == Changelog ==
 
+= 1.2.2 =
+* Added the WordPress.org contributor username and updated directory metadata.
+* Hardened submission sanitization and image markup escaping.
+* Registered the bundled translation path for just-in-time loading.
+
 = 1.2.1 =
 * Verified the editor and public image popup in Spanish, English and Brazilian Portuguese at desktop and mobile viewports.
 * Added WordPress.org readme and expanded integration tests for WordPress user roles, REST access and nonces.
@@ -97,5 +105,5 @@ No. The plugin uses WordPress local functionality, does not add visitor tracking
 
 == Upgrade Notice ==
 
-= 1.2.1 =
-Adds WordPress.org documentation and integration-test coverage. Existing notices and images are preserved.
+= 1.2.2 =
+Improves output escaping, input sanitization and translation loading. Existing notices and images are preserved.

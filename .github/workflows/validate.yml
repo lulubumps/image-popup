@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wordpress: ['6.2.16', '7.1.5']
+        wordpress: ['6.2.16', '7.1.5', '7.2']
     services:
       mysql:
         image: mysql:8.4
@@ -62,3 +62,18 @@ jobs:
           WP_VERSION: ${{ matrix.wordpress }}
           WP_DB_PORT: ${{ job.services.mysql.ports[3306] }}
         run: bash tests/integration/setup.sh
+  plugin-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Stage distribution
+        run: bash scripts/stage-release.sh "./tmp-build/image-popup"
+      - name: WordPress Plugin Check (all categories)
+        uses: WordPress/plugin-check-action@1d255c96b363ed3f29bd6af322a3394229032d42
+        with:
+          build-dir: ./tmp-build/image-popup
+          wp-version: '7.2'
+          strict: 'true'

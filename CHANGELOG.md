@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.2 — 2026-12-22
+
+- Actualiza metadatos de WordPress.org y añade el contributor lulubumps.
+- Escapa el HTML de imagen al renderizar y sanitiza datos de formularios.
+- Registra las traducciones locales para su carga bajo demanda.
+- Amplía la matriz de integración a WordPress 7.2 y añade Plugin Check.
+
 ## 1.2.1 — 2026-12-22
 - Añade readme.txt conforme al formato del directorio oficial de WordPress.
 - Comprueba en WordPress 7.1.5 la interfaz española, inglesa y portuguesa brasileña y el popup en escritorio y móvil.

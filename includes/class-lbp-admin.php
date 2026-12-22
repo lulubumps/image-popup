@@ -45,8 +45,14 @@ final class LBP_Admin {
         $raw = array();
         foreach ( array( 'image', 'scope', 'pages', 'seconds', 'mode' ) as $name ) {
             $key = 'lbp_' . $name;
-            if ( isset( $_POST[$key] ) && ( is_string( $_POST[$key] ) || ( 'pages' === $name && is_array( $_POST[$key] ) ) ) ) {
-                $raw[$name] = wp_unslash( $_POST[$key] );
+            if ( ! isset( $_POST[$key] ) ) {
+                continue;
+            }
+            if ( 'pages' === $name && is_array( $_POST[$key] ) ) {
+                // Sanitize individual IDs; the model rejects invalid and nested values.
+                $raw[$name] = array_map( 'sanitize_text_field', wp_unslash( $_POST[$key] ) );
+            } elseif ( is_string( $_POST[$key] ) ) {
+                $raw[$name] = sanitize_text_field( wp_unslash( $_POST[$key] ) );
             }
         }
         $normalized = LBP_Config::normalize( $raw );

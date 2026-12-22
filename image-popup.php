@@ -3,7 +3,7 @@
  * Plugin Name: Image Popup
  * Plugin URI: https://github.com/lulubumps/image-popup
  * Description: Display image-only notices on selected pages, with automatic or manual dismissal.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Author: Lulubumps
  * Author URI: https://github.com/lulubumps
  * Requires at least: 6.2
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * Bootstrap: plugin identity, paths and hook registration only.
  * Keep business logic in includes/ and markup in templates/.
  */
-define( 'LBP_IMAGE_POPUP_VERSION', '1.2.1' );
+define( 'LBP_IMAGE_POPUP_VERSION', '1.2.2' );
 define( 'LBP_IMAGE_POPUP_FILE', __FILE__ );
 define( 'LBP_IMAGE_POPUP_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -27,9 +27,10 @@ require_once LBP_IMAGE_POPUP_DIR . 'includes/class-lbp-config.php';
 require_once LBP_IMAGE_POPUP_DIR . 'includes/class-lbp-admin.php';
 require_once LBP_IMAGE_POPUP_DIR . 'includes/class-lbp-frontend.php';
 
-/** Register bundled gettext catalogs before creating translatable post-type labels. */
+/** Register the bundled catalog path for WordPress just-in-time translation loading. */
 function lbp_image_popup_load_textdomain() {
-    load_plugin_textdomain( 'image-popup', false, dirname( plugin_basename( LBP_IMAGE_POPUP_FILE ) ) . '/languages' );
+    global $wp_textdomain_registry;
+    $wp_textdomain_registry->set_custom_path( 'image-popup', LBP_IMAGE_POPUP_DIR . 'languages' );
 }
 add_action( 'init', 'lbp_image_popup_load_textdomain', 0 );
 add_action( 'init', array( 'LBP_Config', 'register' ) );
