@@ -55,6 +55,10 @@ No se registran endpoints, tablas, cron, tokens, cookies ni opciones globales. L
 - LBP_Frontend::front_assets(): selección y carga condicionada.
 - LBP_Frontend::render(): comprueba de nuevo la imagen y renderiza.
 
+## Internacionalización
+
+El bootstrap registra el dominio image-popup y la carpeta languages/ en init (prioridad 0), antes del registro de etiquetas. Todas las cadenas del plugin usan funciones gettext de WordPress y se escapan según el contexto. Los PO son el origen editable, el POT incluye las 26 cadenas y los MO son compilados reproducibles; scripts/build-translations.py comprueba cobertura y lectura binaria. WordPress administra sus propias cadenas de núcleo y la selección del locale; la imagen y su texto alternativo son contenido del usuario.
+
 ## Mantenimiento
 
 Mantener funciones de validación en el modelo; evitar HTML y reglas de negocio en bootstrap. No modificar el slug ni la clave de metadatos sin migración explícita. Escapar la salida según contexto, no concatenar HTML con texto sin escapar y no agregar dependencias o servicios externos sin revisión. Al modificar un asset, incrementar la versión para invalidar cachés.

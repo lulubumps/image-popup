@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-22
+- Internacionalización nativa y 26 textos traducibles: inglés, español, portugués de Brasil y Portugal.
+- Incluye POT, PO y MO, con generación y comprobación reproducible.
+- Excluye campañas protegidas por contraseña, incluso si un filtro altera la consulta.
+- Permite seleccionar la página estática de entradas y excluye índices de entradas protegidos.
+- Añade pruebas de autorización, nonce, contextos públicos y paginación.
+- Documenta pruebas reales de 1.1 en WordPress y vista móvil.
+
 ## 1.1.0 — 2026-12-22
 - Refactor: bootstrap, modelo de datos, administrador, frontend y plantillas separados.
 - Preserva el esquema de metadatos de 1.0.

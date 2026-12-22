@@ -18,9 +18,9 @@ final class LBP_Config {
             'labels' => array(
                 'name' => __( 'Image Popups', 'image-popup' ),
                 'singular_name' => __( 'Image Popup', 'image-popup' ),
-                'add_new_item' => __( 'Crear aviso de imagen', 'image-popup' ),
-                'edit_item' => __( 'Editar aviso de imagen', 'image-popup' ),
-                'add_new' => __( 'Añadir aviso', 'image-popup' ),
+                'add_new_item' => __( 'Add image notice', 'image-popup' ),
+                'edit_item' => __( 'Edit image notice', 'image-popup' ),
+                'add_new' => __( 'Add notice', 'image-popup' ),
             ),
             'public' => false,
             'show_ui' => true,
@@ -114,13 +114,24 @@ final class LBP_Config {
         return 'publish' === $parent->post_status && is_post_type_viewable( $parent->post_type );
     }
 
+    /** Only published, non-password-protected campaigns can render publicly. */
+    public static function eligible_campaign( $id ) {
+        $post = get_post( $id );
+        return $post && self::TYPE === $post->post_type && 'publish' === $post->post_status
+            && empty( $post->post_password );
+    }
+
     /**
      * Check placement against the current request.
      * @param array $config Normalized configuration.
      * @return bool Whether the campaign targets this page.
      */
     public static function matches( array $config ) {
-        return $config['image'] > 0 && ( 'all' === $config['scope'] ||
-            ( is_page() && in_array( (int) get_queried_object_id(), $config['pages'], true ) ) );
+        if ( $config['image'] <= 0 ) { return false; }
+        if ( 'all' === $config['scope'] ) { return true; }
+        // A static posts index is a selectable page, even though is_page() is false.
+        $page_id = is_page() ? (int) get_queried_object_id() :
+            ( is_home() ? (int) get_option( 'page_for_posts' ) : 0 );
+        return $page_id > 0 && in_array( $page_id, $config['pages'], true );
     }
 }

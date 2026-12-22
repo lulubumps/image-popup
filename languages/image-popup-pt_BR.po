@@ -1,0 +1,113 @@
+# Image Popup — Lulubumps
+msgid ""
+msgstr ""
+"Project-Id-Version: Image Popup 1.2.0\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/admin-settings.php:33
+msgid "(Untitled)"
+msgstr "(Sem título)"
+
+#: includes/class-lbp-config.php:21
+msgid "Add image notice"
+msgstr "Criar aviso de imagem"
+
+#: includes/class-lbp-config.php:23
+msgid "Add notice"
+msgstr "Adicionar aviso"
+
+#: templates/admin-settings.php:18
+msgid "Automatic and manual"
+msgstr "Automático e manual"
+
+#: templates/popup.php:7
+msgid "Close notice"
+msgstr "Fechar aviso"
+
+#: templates/admin-settings.php:16
+msgid "Dismissal mode"
+msgstr "Modo de fechamento"
+
+#: image-popup.php:6
+msgid "Display image-only notices on selected pages, with automatic or manual dismissal."
+msgstr "Exibe avisos exclusivamente com imagens nas páginas selecionadas, com fechamento automático ou manual."
+
+#: templates/admin-settings.php:21
+msgid "Duration in seconds"
+msgstr "Duração em segundos"
+
+#: includes/class-lbp-config.php:22
+msgid "Edit image notice"
+msgstr "Editar aviso de imagem"
+
+#: templates/admin-settings.php:28
+msgid "Entire public site"
+msgstr "Todo o site público"
+
+#: includes/class-lbp-config.php:20
+msgid "Image Popup"
+msgstr "Aviso de imagem"
+
+#: includes/class-lbp-config.php:19
+msgid "Image Popups"
+msgstr "Avisos de imagem"
+
+#: templates/admin-settings.php:19
+msgid "Manual only"
+msgstr "Apenas manual"
+
+#: templates/admin-settings.php:15
+msgid "Notice dismissal"
+msgstr "Fechamento do aviso"
+
+#: templates/admin-settings.php:7
+msgid "Notice image"
+msgstr "Imagem do aviso"
+
+#: includes/class-lbp-admin.php:19
+msgid "Notice settings"
+msgstr "Configurações do aviso"
+
+#: templates/admin-settings.php:37
+msgid "Publish the notice to enable it. Switch to draft to disable it. If several notices match, the most recently published one is shown."
+msgstr "Publique o aviso para ativá-lo. Altere para rascunho para desativá-lo. Se vários avisos corresponderem, será exibido o publicado mais recentemente."
+
+#: templates/admin-settings.php:12
+msgid "Remove image"
+msgstr "Remover imagem"
+
+#: templates/admin-settings.php:30
+msgid "Search pages"
+msgstr "Pesquisar páginas"
+
+#: templates/admin-settings.php:30
+msgid "Search pages…"
+msgstr "Pesquisar páginas…"
+
+#: templates/admin-settings.php:8
+msgid "Select an image from the Media Library or upload a new one. The notice title is for administration only."
+msgstr "Selecione uma imagem da biblioteca de mídia ou envie uma nova. O título do aviso é apenas para administração."
+
+#: templates/admin-settings.php:11
+msgid "Select image"
+msgstr "Selecionar imagem"
+
+#: templates/admin-settings.php:27
+msgid "Selected pages"
+msgstr "Páginas selecionadas"
+
+#: templates/admin-settings.php:23
+msgid "The timer starts when the image finishes loading. A close button is always available for accessibility."
+msgstr "O temporizador começa quando a imagem termina de carregar. Um botão de fechar está sempre disponível para acessibilidade."
+
+#: templates/admin-settings.php:26
+msgid "Where to display"
+msgstr "Onde exibir"
+
+#: includes/class-lbp-frontend.php:57 templates/popup.php:5
+msgid "Image notice"
+msgstr "Aviso de imagem"

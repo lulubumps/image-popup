@@ -35,3 +35,24 @@ Ejecutar sobre un entorno de pruebas y devolver los avisos de prueba a borrador.
 ## Estado de la revisión
 
 Los 6 tests JavaScript locales se ejecutaron y pasaron. El intérprete PHP no está instalado en el entorno local de desarrollo; el lint PHP, el harness de 11 casos y los checks JavaScript fueron ejecutados en [GitHub Actions (run #1)](https://github.com/lulubumps/image-popup/actions/runs/51114886852) con estado Success. La ejecución reportó una advertencia de deprecación de Node 20 en checkout, por lo que la acción se actualizó a v7.0.1 anclada por SHA. Las pruebas end-to-end de la versión 1.1 requieren instalar el ZIP y usar una instancia WordPress.
+
+## Evidencia WordPress iglesia.local — versión 1.1.0
+
+22 de diciembre de 2026. Se creó un aviso temporal independiente y se seleccionó una imagen WebP ya existente; se conservó el aviso Recursos sin cambios.
+
+| Prueba real | Resultado observado |
+| --- | --- |
+| Crear, elegir imagen, publicar y volver a abrir editor | Correcto: título, imagen, 20 s y página Inicio persistidos |
+| PC 1407×863 | Dialog abierto, imagen 799×799 y botón 44×44 dentro del viewport |
+| Cierre automático | Correcto: atributo open retirado tras la espera |
+| Cierre manual PC | Correcto tras recargar |
+| Móvil emulado 390×844 | Imagen 326×326, cierre 44×44 completamente visibles; clic cierra |
+| Página Contacto no seleccionada | Sin dialog ni assets públicos |
+| Modo manual/alcance global en Contacto | Dialog abierto con duration=0; Escape cierra |
+| Búsqueda de páginas en editor | Filtra a Inicio |
+| Ruta directa del CPT | Página no encontrada, sin popup |
+| REST del CPT | rest_no_route, status 404 |
+| Cambiar aviso temporal a borrador | Inicio sin dialog ni assets |
+| Admin móvil | No confirmado: la medición del editor conservó el viewport PC |
+
+Las pruebas de rutas se ejecutaron con sesión de administrador. No se probaron con usuarios reales de otros roles ni en sesión anónima, ni se hizo una prueba de penetración externa. Se conserva el aviso QA como borrador. Los casos de nonce, permisos y contexto de la versión 1.2 se ejecutan mediante dobles en CI, no como peticiones reales a WordPress. Aún debe instalarse y verificar en WordPress la versión 1.2, incluyendo los idiomas y todos los casos de integración pendientes.

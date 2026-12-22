@@ -27,15 +27,21 @@ final class LBP_Frontend {
             $post = get_queried_object();
             if ( ! $post || 'publish' !== $post->post_status || ! empty( $post->post_password ) ) { return; }
         }
+        if ( is_home() && (int) get_option( 'page_for_posts' ) ) {
+            $posts_page = get_post( (int) get_option( 'page_for_posts' ) );
+            if ( ! $posts_page || 'publish' !== $posts_page->post_status || ! empty( $posts_page->post_password ) ) { return; }
+        }
         $batch = 1;
         do {
             $ids = get_posts( array(
-                'post_type' => LBP_Config::TYPE, 'post_status' => 'publish',
+                'post_type' => LBP_Config::TYPE, 'post_status' => 'publish', 'has_password' => false,
                 'numberposts' => 50, 'offset' => ( $batch++ - 1 ) * 50, 'fields' => 'ids',
                 'orderby' => array( 'date' => 'DESC', 'ID' => 'DESC' ),
                 'no_found_rows' => true,
             ) );
             foreach ( $ids as $id ) {
+                // Defense in depth if a query filter alters the eligible posts.
+                if ( ! LBP_Config::eligible_campaign( $id ) ) { continue; }
                 $config = LBP_Config::get( $id );
                 if ( LBP_Config::matches( $config ) ) {
                     self::$campaign = $config;
@@ -54,7 +60,7 @@ final class LBP_Frontend {
         if ( ! $c || ! LBP_Config::valid_image( $c['image'] ) ) { return; }
         $alt = trim( (string) get_post_meta( $c['image'], '_wp_attachment_image_alt', true ) );
         $img = wp_get_attachment_image( $c['image'], 'full', false, array(
-            'class' => 'lbp-popup-image', 'alt' => $alt ?: __( 'Aviso de imagen', 'image-popup' ),
+            'class' => 'lbp-popup-image', 'alt' => $alt ?: __( 'Image notice', 'image-popup' ),
             'loading' => 'eager', 'decoding' => 'async',
         ) );
         if ( ! $img ) { return; }

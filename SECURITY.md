@@ -39,3 +39,10 @@ Amenazas: visitante anónimo, usuario autenticado sin permisos administrativos, 
 ## Despliegue
 
 Repositorio público sin configuraciones locales. No publicar wp-config.php, backups, logs, bases de datos, credenciales ni archivos multimedia privados. El workflow usa permisos de solo lectura y checkout anclado al SHA de una versión oficial (v7.0.1), sin secretos ni despliegue automático. La ejecución inicial advirtió sobre una versión antigua de Node utilizada por checkout y se actualizó la acción.
+
+## Revisión 1.2.0
+
+- IP-07: una campaña publicada con contraseña podía entrar en la selección de 1.1 por inspección del código. En 1.2 se excluye en la consulta y se comprueba el estado y contraseña de nuevo antes de elegirla. Prueba de regresión PHP en CI.
+- IP-08: selección de la página de entradas estática no coincidía con is_page(). Se añadió soporte explícito y se excluye un índice protegido o no publicado.
+- Se agregaron diez casos de autorización/nonce y siete casos de contexto frontend y lotes mediante stubs WordPress. No reemplazan roles y nonces reales.
+- Pruebas de rutas directas/REST y ausencia de assets en 404 y página no seleccionada confirmadas en 1.1 con sesión administrativa. Consulta [la matriz de pruebas](docs/TESTING.md) para evidencias y limitaciones.

@@ -52,9 +52,13 @@ If multiple notices match, the newest published one wins. Empty page selection m
 
 ## Updating and troubleshooting
 
-Version 1.1 preserves the 1.0 post type and metadata; no data migration is required. Back up the site, then install the updated ZIP using the same plugin directory (including image-popup-main if that was the original GitHub ZIP directory).
+Version 1.2 preserves the 1.0 post type and metadata; no data migration is required. Back up the site, then install the updated ZIP using the same plugin directory (including image-popup-main if that was the original GitHub ZIP directory).
 
 Check publication status, valid image, page selection, theme compatibility and page cache if a notice is missing. Purge page caches after campaign changes. Deactivation or uninstallation does not automatically delete campaign data or media.
+
+## Languages
+
+WordPress automatically uses the site or user profile locale. English is the source language; the plugin bundles Spanish (Spain, Chile and other Latin American locales), Brazilian Portuguese and European Portuguese. Image content is not translated. Edit PO catalogs or use the POT template in [languages/](../languages/); regenerate MO files with python3 scripts/build-translations.py.
 
 ## Development
 

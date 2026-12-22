@@ -17,7 +17,14 @@ jobs:
           php --version
           find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
       - name: PHP model tests
-        run: php tests/config-test.php
+        run: |
+          php tests/config-test.php
+          php tests/admin-security-test.php
+          php tests/frontend-security-test.php
+      - name: Verify translations
+        run: |
+          python3 scripts/build-translations.py
+          git diff --exit-code -- languages
       - name: JavaScript checks
         run: |
           node --version

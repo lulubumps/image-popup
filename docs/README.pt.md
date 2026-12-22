@@ -21,7 +21,7 @@ Plugin gratuito e leve, desenvolvido por [Lulubumps](https://github.com/lulubump
 1. Baixe o [ZIP do código-fonte](https://github.com/lulubumps/image-popup/archive/refs/heads/main.zip).
 2. No WordPress, acesse **Plugins → Adicionar plugin → Enviar plugin**.
 3. Envie o ZIP, instale e ative **Image Popup**.
-4. Abra **Image Popups → Adicionar aviso** no painel.
+4. Abra **Avisos de imagem → Adicionar aviso** no painel.
 
 Requisitos: WordPress 6.2+, PHP 7.4+, navegador moderno com suporte ao elemento HTML dialog e tema que implemente wp_footer. O suporte a JPEG, PNG, GIF, WebP e AVIF depende do servidor. SVG e arquivos que não sejam imagens são rejeitados.
 
@@ -52,9 +52,13 @@ Quando vários avisos correspondem à página, o publicado mais recentemente tem
 
 ## Atualização e solução de problemas
 
-A versão 1.1 mantém o tipo de conteúdo e os metadados da 1.0, sem necessidade de migração. Faça backup e envie o ZIP atualizado mantendo a pasta original do plugin (inclusive image-popup-main se esse era o diretório do ZIP do GitHub).
+A versão 1.2 mantém o tipo de conteúdo e os metadados da 1.0, sem necessidade de migração. Faça backup e envie o ZIP atualizado mantendo a pasta original do plugin (inclusive image-popup-main se esse era o diretório do ZIP do GitHub).
 
 Se um aviso não aparecer, verifique a publicação, a imagem, a seleção de páginas, a compatibilidade do tema e o cache. Limpe o cache após alterar avisos. Desativar ou desinstalar o plugin não exclui automaticamente os dados nem as imagens.
+
+## Idiomas
+
+O WordPress utiliza automaticamente o idioma do site ou do perfil do usuário. Inglês é o idioma de origem; incluem-se espanhol (Espanha, Chile e outras variantes latino-americanas), português do Brasil e de Portugal. O conteúdo das imagens não é traduzido. Edite os catálogos PO ou o modelo POT em [languages/](../languages/) e gere os arquivos MO com python3 scripts/build-translations.py.
 
 ## Desenvolvimento
 

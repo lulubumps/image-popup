@@ -16,7 +16,7 @@ final class LBP_Admin {
 
     /** Register the native campaign configuration metabox. */
     public static function metabox() {
-        add_meta_box( 'lbp-popup-settings', __( 'Configuración del aviso', 'image-popup' ), array( __CLASS__, 'fields' ), LBP_Config::TYPE, 'normal', 'high' );
+        add_meta_box( 'lbp-popup-settings', __( 'Notice settings', 'image-popup' ), array( __CLASS__, 'fields' ), LBP_Config::TYPE, 'normal', 'high' );
     }
 
     /** Render the settings and a nonce tied to the specific campaign. */
