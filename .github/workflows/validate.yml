@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wordpress: ['6.2.16', '7.1.5', '7.2']
+        wordpress: ['6.7.12', '7.1.5', '7.2']
     services:
       mysql:
         image: mysql:8.4

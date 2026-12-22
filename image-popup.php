@@ -6,7 +6,7 @@
  * Version: 1.2.2
  * Author: Lulubumps
  * Author URI: https://github.com/lulubumps
- * Requires at least: 6.2
+ * Requires at least: 6.7
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  * Text Domain: image-popup
@@ -31,19 +31,6 @@ require_once LBP_IMAGE_POPUP_DIR . 'includes/class-lbp-frontend.php';
 function lbp_image_popup_load_textdomain() {
     global $wp_textdomain_registry;
     $wp_textdomain_registry->set_custom_path( 'image-popup', LBP_IMAGE_POPUP_DIR . 'languages' );
-
-    // WordPress before 6.7 may require eager loading for bundled catalogs.
-    // Prefer an installed language pack, then the bundled local file.
-    if ( version_compare( get_bloginfo( 'version' ), '6.7', '<' ) ) {
-        $locale = determine_locale();
-        if ( ! is_string( $locale ) || ! preg_match( '/^[a-z]{2,3}(?:_[A-Za-z0-9]+)*$/D', $locale ) ) {
-            return;
-        }
-        $filename = 'image-popup-' . $locale . '.mo';
-        if ( ! load_textdomain( 'image-popup', WP_LANG_DIR . '/plugins/' . $filename, $locale ) ) {
-            load_textdomain( 'image-popup', LBP_IMAGE_POPUP_DIR . 'languages/' . $filename, $locale );
-        }
-    }
 }
 add_action( 'init', 'lbp_image_popup_load_textdomain', 0 );
 add_action( 'init', array( 'LBP_Config', 'register' ) );

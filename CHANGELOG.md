@@ -4,7 +4,7 @@
 
 - Actualiza metadatos de WordPress.org y añade el contributor lulubumps.
 - Escapa el HTML de imagen al renderizar y sanitiza datos de formularios.
-- Registra las traducciones locales para su carga bajo demanda.
+- Registra las traducciones locales para su carga bajo demanda. Requiere WordPress 6.7 o posterior.
 - Amplía la matriz de integración a WordPress 7.2 y añade Plugin Check.
 
 ## 1.2.1 — 2026-12-22

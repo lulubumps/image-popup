@@ -1,7 +1,7 @@
 === Image Popup ===
 Contributors: lulubumps
 Tags: popup, image, announcements, lightbox, notices
-Requires at least: 6.2
+Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.2.2
@@ -84,7 +84,7 @@ No. The plugin uses WordPress local functionality, does not add visitor tracking
 = 1.2.2 =
 * Added the WordPress.org contributor username and updated directory metadata.
 * Hardened submission sanitization and image markup escaping.
-* Registered the bundled translation path for just-in-time loading.
+* Registered the bundled translation path for just-in-time loading. Requires WordPress 6.7 or newer.
 
 = 1.2.1 =
 * Verified the editor and public image popup in Spanish, English and Brazilian Portuguese at desktop and mobile viewports.

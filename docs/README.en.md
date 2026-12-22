@@ -23,7 +23,7 @@ A lightweight, free plugin by [Lulubumps](https://github.com/lulubumps) for disp
 3. Upload the ZIP, install and activate **Image Popup**.
 4. Open **Image Popups → Add notice** in the admin menu.
 
-Requires WordPress 6.2+, PHP 7.4+, a modern browser supporting HTML dialog and a theme implementing wp_footer. JPEG, PNG, GIF, WebP and AVIF support depends on the server. SVG and non-image files are rejected.
+Requires WordPress 6.7+, PHP 7.4+, a modern browser supporting HTML dialog and a theme implementing wp_footer. JPEG, PNG, GIF, WebP and AVIF support depends on the server. SVG and non-image files are rejected.
 
 ## Configure a notice
 

@@ -1,7 +1,7 @@
 # Image Popup para WordPress
 
 ![Version](https://img.shields.io/badge/version-1.2.2-blue)
-![WordPress](https://img.shields.io/badge/WordPress-6.2%2B-21759b)
+![WordPress](https://img.shields.io/badge/WordPress-6.7%2B-21759b)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)
 ![License](https://img.shields.io/badge/license-GPL--2.0%2B-green)
 
@@ -28,7 +28,7 @@ Un plugin ligero y gratuito para mostrar avisos exclusivamente con imágenes en 
 3. Selecciona el ZIP, instala y activa **Image Popup**.
 4. En el menú **Avisos de imagen → Añadir aviso**, crea tu primer aviso.
 
-Requisitos: WordPress 6.2+, PHP 7.4+ y navegador moderno con soporte HTML dialog. El tema debe implementar wp_footer. Los formatos JPEG, PNG, GIF, WebP y AVIF dependen del soporte del servidor. No se admiten SVG ni archivos no gráficos.
+Requisitos: WordPress 6.7+, PHP 7.4+ y navegador moderno con soporte HTML dialog. El tema debe implementar wp_footer. Los formatos JPEG, PNG, GIF, WebP y AVIF dependen del soporte del servidor. No se admiten SVG ni archivos no gráficos.
 
 ## Cómo configurar un aviso
 

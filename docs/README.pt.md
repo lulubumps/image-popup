@@ -23,7 +23,7 @@ Plugin gratuito e leve, desenvolvido por [Lulubumps](https://github.com/lulubump
 3. Envie o ZIP, instale e ative **Image Popup**.
 4. Abra **Avisos de imagem → Adicionar aviso** no painel.
 
-Requisitos: WordPress 6.2+, PHP 7.4+, navegador moderno com suporte ao elemento HTML dialog e tema que implemente wp_footer. O suporte a JPEG, PNG, GIF, WebP e AVIF depende do servidor. SVG e arquivos que não sejam imagens são rejeitados.
+Requisitos: WordPress 6.7+, PHP 7.4+, navegador moderno com suporte ao elemento HTML dialog e tema que implemente wp_footer. O suporte a JPEG, PNG, GIF, WebP e AVIF depende do servidor. SVG e arquivos que não sejam imagens são rejeitados.
 
 ## Configuração
 
