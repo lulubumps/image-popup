@@ -1,0 +1,11 @@
+.lbp-admin{display:grid;gap:20px;padding:10px 0}
+.lbp-admin section{padding:18px;border:1px solid #dcdcde;border-radius:8px;background:#fff}
+.lbp-admin h3{margin:0 0 10px;font-size:16px}
+.lbp-admin label{display:inline-block;margin-right:12px}
+#lbp-preview img{display:block;max-width:100%;height:auto;border-radius:6px;margin:12px 0}
+#lbp-seconds{width:90px}
+.lbp-pages{margin-top:14px}
+#lbp-search{width:100%;max-width:420px;margin-bottom:8px}
+#lbp-pages{max-height:260px;overflow:auto;padding:10px;border:1px solid #dcdcde}
+#lbp-pages label{display:block;padding:5px}
+#lbp-pages label[hidden]{display:none}
